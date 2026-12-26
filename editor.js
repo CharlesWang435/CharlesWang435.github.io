@@ -8,7 +8,7 @@
      [data-lk]  a <ul> whose <li> children can be added and removed
      [data-bk]  a whole removable block (a skills-section .srow)
 
-   Export fetches the raw index.html and rewrites only what changed —
+   Export fetches the raw simple.html and rewrites only what changed —
    edited text, deleted nodes, newly added nodes — leaving everything
    else byte for byte identical.
    ============================================================ */
@@ -373,9 +373,9 @@
     exportBtn.disabled = true;
     exportBtn.textContent = "Building…";
 
-    fetch("index.html", { cache: "no-store" })
+    fetch("simple.html", { cache: "no-store" })
       .then(function (r) {
-        if (!r.ok) throw new Error("could not read index.html (" + r.status + ")");
+        if (!r.ok) throw new Error("could not read simple.html (" + r.status + ")");
         return r.text();
       })
       .then(function (src) {
@@ -419,7 +419,7 @@
         var url = URL.createObjectURL(new Blob([src], { type: "text/html" }));
         var a = document.createElement("a");
         a.href = url;
-        a.download = "index.html";
+        a.download = "simple.html";
         a.click();
         URL.revokeObjectURL(url);
 
@@ -445,13 +445,13 @@
         try { localStorage.removeItem(STORE); } catch (e) {}
         persist();
 
-        exportBtn.textContent = "Export index.html";
+        exportBtn.textContent = "Export simple.html";
         note(failed.length
           ? "Downloaded, but " + failed.length + " item(s) could not be matched: " + failed.join(", ")
-          : "Downloaded. Replace index.html with it and commit.", failed.length > 0);
+          : "Downloaded. Replace simple.html with it and commit.", failed.length > 0);
       })
       .catch(function (err) {
-        exportBtn.textContent = "Export index.html";
+        exportBtn.textContent = "Export simple.html";
         exportBtn.disabled = false;
         note("Export failed: " + err.message + " — open the site over http://, not file://", true);
       });
@@ -516,7 +516,7 @@
     '<span class="ed-hint">Enter adds a bullet &middot; hover an item for &times; &middot; Esc cancels</span>' +
     '<span class="ed-note"></span>' +
     '<button type="button" class="ed-ghost" data-act="discard">Discard changes</button>' +
-    '<button type="button" data-act="export">Export index.html</button>';
+    '<button type="button" data-act="export">Export simple.html</button>';
   document.body.appendChild(bar);
 
   countEl = bar.querySelector(".ed-count");
