@@ -296,6 +296,7 @@ h1 {
   font-weight: 400;
 }
 .hero-sub strong { color: var(--text); font-weight: 600; }
+.hero-ask { margin: 14px 0 0; max-width: 46ch; color: var(--text); font-weight: 550; line-height: 1.5; text-wrap: balance; }
 
 .cta { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 36px; }
 
@@ -676,6 +677,20 @@ html[data-theme="dark"] .tags li { border-color: var(--border); }
   border-top: 1px solid var(--border);
 }
 .p-head .p-lead { margin-top: 16px; }
+
+/* the story of a device: what went wrong and what I did about it */
+.tale {
+  display: grid;
+  grid-template-columns: minmax(170px, 230px) minmax(0, 64ch);
+  gap: 14px 34px;
+  margin: 40px 0 0;
+  padding: 30px 0 0;
+  border-top: 1px solid var(--border);
+}
+.tale h3 { margin: 0; font-size: 1.28rem; line-height: 1.25; letter-spacing: -.02em; font-weight: 650; text-wrap: balance; }
+.tale p { margin: 0 0 11px; font-size: 1.02rem; line-height: 1.7; }
+.tale p:last-child { margin-bottom: 0; }
+@media (max-width: 760px) { .tale { grid-template-columns: minmax(0, 1fr); } }
 
 /* ============================================================
    nitrogen strip comparison
@@ -1252,13 +1267,14 @@ figure.shot:hover .zoom-hint { opacity: 1; }
   isolation: isolate;
   overflow: hidden;
 }
-/* leaf-strip wallpaper, behind the content but above the card surface */
+/* leaf-strip wallpaper, behind the content but above the card surface. Enlarged and moved
+   so that only strips show: the picture has a title, numbers and sample names around them */
 .contact-card::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url("images/microscope-sections-nitrogen.webp") center/cover no-repeat;
+  background: url("images/microscope-sections-nitrogen.webp") 90% 50%/auto 200% no-repeat;
   opacity: .06;
   pointer-events: none;
 }
@@ -1505,7 +1521,13 @@ html.vt-back::view-transition-new(root) { z-index: 1; }
 }
 
 @media (max-width: 720px) {
-  .nav-links { display: none; }
+  /* on phones the two links that matter most stay in the bar */
+  .nav-links { gap: 4px; }
+  .nav-links a:not(.keep) { display: none; }
+  .nav-links a { display: flex; align-items: center; min-height: 44px; padding: 0 8px; font-size: .94rem; color: var(--text); }
+  .nav-links a::after { left: 8px; width: calc(100% - 16px); bottom: 8px; }
+  .nav-in { gap: 10px; }
+  .theme-btn { width: 44px; height: 44px; }
   .hero { padding: 116px 0 72px; }
   section { padding: 68px 0; }
   .project + .project { margin-top: 60px; padding-top: 60px; }
@@ -1533,6 +1555,8 @@ html.vt-back::view-transition-new(root) { z-index: 1; }
   .fv-val { text-align: right; }
   .ab-stage { aspect-ratio: 4/3; }
   .ab-pin span { font-size: .58rem; padding: 2px 7px; }
+  /* above its dot: beside it, the next dot would lie on the name */
+  .ab-pin:not(.below) span { left: 50%; top: 0; transform: translate(-50%, calc(-100% - 8px)); }
 }
 
 @media (max-width: 430px) {
@@ -1568,8 +1592,8 @@ addEventListener("hashchange",load);load();})();
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
-      <a href="CharlesWangResume2026.pdf" target="_blank" rel="noopener">Résumé</a>
-      <a href="#contact">Contact</a>
+      <a class="keep" href="CharlesWangResume2026.pdf" target="_blank" rel="noopener">Résumé</a>
+      <a class="keep" href="#contact">Contact</a>
     </div>
     <button class="theme-btn" id="themeBtn" aria-label="Toggle color theme">
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -1589,6 +1613,7 @@ addEventListener("hashchange",load);load();})();
         I've built, rebuilt or led the building of four <strong>leaf
         imaging instruments</strong>, from CAD models to software.
       </p>
+      <p data-k="k300" class="hero-ask">M.S. student at Purdue, graduating May&nbsp;2027, looking for hardware engineering and R&amp;D&nbsp;roles.</p>
       <div class="cta">
         <a class="btn solid" href="#work">
           <svg class="nudge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
@@ -1648,7 +1673,7 @@ addEventListener("hashchange",load);load();})();
           <h2 data-k="k13">LeafSpec-X</h2>
           <p data-k="k14" class="p-tagline">Leaf Cross-Section Microscope Imager &middot; M.S. thesis, Purdue Plant Sensor Lab, Jan 2026 to present</p>
           <p data-k="k15" class="p-lead">
-            LeafSpec-X is a portable camera unit that images corn-leaf cross sections at 100x, clearly enough to tell primary from secondary veins. A liquid lens cut its capture time from 15 to 3 minutes. The goal is to support nitrogen sensing from internal leaf structure.<br><br>Nitrogen from growing corn in the US Midwest causes an estimated <a class="lnk-glow" href="https://doi.org/10.1093/pnasnexus/pgad319" target="_blank" rel="noopener">$25.6 billion a year</a> in health and environmental costs. Plant surface imaging technologies in remote and proximal sensing have been developed to quantify nitrogen content. This device targets the problem in a different dimension, by viewing a leaf's cross section to look for features that may correlate with nitrogen content.<br><br><strong>Ongoing research, no conclusive results on nitrogen yet.</strong></p>
+            LeafSpec-X is a portable camera unit that images corn-leaf cross sections at 100x, clearly enough to tell primary from secondary veins. It focuses with an electrically tunable liquid lens. The goal is to support nitrogen sensing from internal leaf structure.<br><br>Nitrogen from growing corn in the US Midwest causes an estimated <a class="lnk-glow" href="https://doi.org/10.1093/pnasnexus/pgad319" target="_blank" rel="noopener">$25.6 billion a year</a> in health and environmental costs. Plant surface imaging technologies in remote and proximal sensing have been developed to quantify nitrogen content. This device targets the problem in a different dimension, by viewing a leaf's cross section to look for features that may correlate with nitrogen content.<br><br><strong>Ongoing research, no conclusive results on nitrogen yet.</strong></p>
           <ul class="tags" data-lk="tags-microscope">
             <li data-k="k16">Optics</li><li data-k="k17">Liquid Lens</li><li data-k="k18">3D Printing</li><li data-k="k19">Motor Control</li><li data-k="k20">Web Console</li><li data-k="k21">SolidWorks</li>
           </ul>
@@ -1668,6 +1693,14 @@ addEventListener("hashchange",load);load();})();
         <p data-k="k23" class="scan-label mono">One corn leaf, edge &rarr; midrib &middot; ~40 frames stitched &middot; captured by prototype 1</p>
       </div>
 
+      <section class="tale" aria-labelledby="microscope-story">
+        <h3 id="microscope-story">The focus was the slow part</h3>
+        <div>
+          <p>My first prototype took 15 minutes per leaf. A motor moved the focus stage, and I steered it with the mouse. The stage vibrated, so every picture took about 20 seconds to focus. With around 40 pictures per leaf, focusing alone took up most of the time. The actuator that moved the leaf also hung off-center: it tilted the stage and let in stray light.</p>
+          <p>So I stopped trying to move the stage and changed the lens instead. A liquid lens focuses by changing its shape, and the old focus motor now slides the leaf. A leaf takes 3 minutes.</p>
+        </div>
+      </section>
+
       <div class="details">
         <div>
           <h3 data-k="k24" class="mono">Problem</h3>
@@ -1683,15 +1716,6 @@ addEventListener("hashchange",load);load();})();
             <li data-k="k29">A <strong>3D-printed clamp on a motorized linear rail</strong> carries the cut leaf sideways under the objective in 0.75&nbsp;mm steps, cross section facing the lens.</li>
             <li data-k="k30">A <strong>web control console</strong> (<a href="https://github.com/CharlesWang435/Leafspec-DCM" target="_blank" rel="noopener">code on GitHub</a>) adds live camera preview and real-time motor control, replacing a terminal-only workflow.</li>
             <li data-k="k31"><strong>21 corn-leaf cross sections</strong> captured edge to midrib, each stitched from dozens of frames by a Python program I wrote.</li>
-            <li data-k="k32">A motor moved the focus stage, controlled with the mouse, without autofocus. The stage vibrated, focusing took roughly 20 seconds per frame, and one leaf took <strong>15 minutes</strong>.</li>
-          </ul>
-        </div>
-        <div>
-          <h3 data-k="k33" class="mono">Prototype 2 &middot; liquid lens</h3>
-          <ul data-lk="details-microscope-p2">
-            <li data-k="k34">An <strong>electrically tunable liquid lens</strong> replaced the vibrating focus stage. It focuses by changing shape.</li>
-            <li data-k="k35">The motor that used to move the focus now <strong>slides the leaf under the objective</strong>. In prototype 1, a linear actuator did that. It hung off-center, and its weight tilted the stage and let in stray light.</li>
-            <li data-k="k36">Capture time per leaf, from edge to midrib, fell from 15 to <strong>3 minutes</strong>.</li>
           </ul>
         </div>
       </div>
@@ -1775,6 +1799,14 @@ addEventListener("hashchange",load);load();})();
         </figure>
       </div>
 
+      <section class="tale" aria-labelledby="leafdoc-story">
+        <h3 id="leafdoc-story">Seven boxes</h3>
+        <div>
+          <p>A light box has one job: keep the light out. Our first few versions didn’t, and they were too bulky as well. I led 6 undergraduate engineers, and we all came up with different ideas. We printed seven versions and tested each one for light leaks and phone fit.</p>
+          <p>Between a darkened room and direct sun, image brightness now varies by 5% instead of 10%.</p>
+        </div>
+      </section>
+
       <div class="details">
         <div>
           <h3 data-k="k62" class="mono">Problem</h3>
@@ -1788,7 +1820,6 @@ addEventListener("hashchange",load);load();})();
           <ul data-lk="details-leafdoc-built">
             <li data-k="k66"><strong>Contoured rollers</strong> flatten and center the leaf as it enters. That cut capture time from 10&nbsp;s to <strong>under 3&nbsp;s per leaf</strong>, across 1,000 leaves.</li>
             <li data-k="k67"><strong>MagSafe mounting</strong> locks the phone in a fixed position above the sample.</li>
-            <li data-k="k68"><strong>Seven enclosure revisions</strong>, with 6 undergraduate engineers I directed. The first few versions were too bulky and leaked light, so each one was tested for light leak and phone fit.</li>
             <li data-k="k69">A <strong>native Android app</strong> in Kotlin and CameraX, with manual camera control and an alignment stitching algorithm.</li>
           </ul>
         </div>
@@ -1797,7 +1828,6 @@ addEventListener("hashchange",load);load();})();
           <ul data-lk="details-leafdoc-result">
             <li data-k="k71">Overlapping frames assemble into a single full-length leaf image automatically.</li>
             <li data-k="k72">An AI model returns a <strong>0–100 health score, a disease classification and its reasoning</strong> inside the app, with no export step or outside tools. It is a suggestion, not a confirmed diagnosis.</li>
-            <li data-k="k220">Image intensity varies <strong>5% instead of 10%</strong> between a darkened room and direct sunlight.</li>
           </ul>
         </div>
       </div>
@@ -1842,7 +1872,7 @@ addEventListener("hashchange",load);load();})();
           <ul>
             <li>The latch pulled out of the first test print. The next one was held in place.</li>
             <li>The pivots cracked. They got thicker, with rounded corners.</li>
-            <li>Rails that kept it from sagging jammed and broke. It now works without them.</li>
+            <li>Rails that kept it from sagging jammed and broke. It works without them now, in CAD.</li>
           </ul>
         </div>
       </div>
@@ -1856,7 +1886,7 @@ addEventListener("hashchange",load);load();})();
           <h2 data-k="k80">FluoroScan</h2>
           <p data-k="k81" class="p-tagline">Chlorophyll fluorescence imager &middot; ruled out for field use</p>
           <p data-k="k82" class="p-lead">
-            I led 2 graduate students in building this imager for <strong>$2,000</strong>, against $20,000+ for commercial units. The goal was to measure photosynthetic efficiency through chlorophyll fluorescence, so plant stress could be caught before it is visible.<br><br>The investigation ended with a clear answer: a leaf has to adapt to the dark before it can be measured. <strong>That ruled out use in the field.</strong> I also found that the light of the LEDs drifts as they heat up. The efficiency itself was never measured, and the idea was dropped.
+            FluoroScan was built to measure photosynthetic efficiency through chlorophyll fluorescence.
           </p>
           <ul class="tags" data-lk="tags-fluoroscan">
             <li data-k="k83">Raspberry Pi</li><li data-k="k84">SolidWorks</li><li data-k="k85">Optics</li><li data-k="k86">LED Arrays</li><li data-k="k87">Fluorescence</li>
@@ -1867,6 +1897,14 @@ addEventListener("hashchange",load);load();})();
           <figcaption data-k="k88">Assembled enclosure</figcaption>
         </figure>
       </div>
+
+      <section class="tale" aria-labelledby="fluoroscan-story">
+        <h3 id="fluoroscan-story">The answer was no</h3>
+        <div>
+          <p>I wanted to catch plant stress before the eye can see it, with a $2,000 imager instead of a $20,000 one. I led 2 graduate students, and we built it: twelve LED boards, a filter, and one timed sequence for flash and camera.</p>
+          <p>Then two things got in the way. The LEDs drifted as they warmed up, and a leaf has to adapt to the dark before it can be measured, which rules out walking through a field. We never measured the efficiency, and we dropped the idea.</p>
+        </div>
+      </section>
 
       <div class="details">
         <div>
@@ -1880,18 +1918,16 @@ addEventListener("hashchange",load);load();})();
         <div>
           <h3 data-k="k93" class="mono">What we built</h3>
           <ul data-lk="details-fluoroscan-built">
-            <li data-k="k94"><strong>Twelve 450 nm LED boards</strong>, soldered by hand and angled at the sample plane so the whole leaf lights evenly.</li>
+            <li data-k="k94"><strong>450 nm LED boards</strong>, soldered by hand and angled at the sample plane so the whole leaf lights evenly.</li>
             <li data-k="k95"><strong>A saturating flash</strong>, designed for 4,000&nbsp;µmol&nbsp;m⁻²&nbsp;s⁻¹, to close every PSII center at once.</li>
             <li data-k="k96">A <strong>680/720 nm</strong> bandpass that passes the fluorescence and rejects the far brighter excitation.</li>
-            <li data-k="k97"><strong>One timed sequence</strong> fires the flash and trips the shutter, so the frame lands while the centers are still closed.</li>
+            <li data-k="k97"><strong>Timing</strong> that lands the frame while the centers are still closed.</li>
           </ul>
         </div>
         <div>
-          <h3 data-k="k98" class="mono">Goal and outcome</h3>
+          <h3 data-k="k98" class="mono">Goal</h3>
           <ul data-lk="details-fluoroscan-goal">
-            <li data-k="k99">Goal: imaging that flags stress before it shows up to the eye.</li>
-            <li data-k="k100">Goal: a build cost low enough that a lab without a commercial fluorometer can still take the measurement. The camera, lens and emission filter are most of the bill.</li>
-            <li data-k="k221">Outcome: <strong>LED thermal drift diagnosed</strong>, and field use ruled out because of the limits of dark adaptation.</li>
+            <li data-k="k100">A build cost low enough that a lab without a commercial fluorometer can still take the measurement. The camera, lens and emission filter are most of the bill.</li>
           </ul>
         </div>
       </div>
@@ -2017,10 +2053,10 @@ addEventListener("hashchange",load);load();})();
         <div>
           <span data-k="k118" class="mono p-num">Project 04</span>
           <h2 data-k="k119">Multispectral Handheld Imaging Device</h2>
-          <p data-k="k120" class="p-tagline">Field-portable multispectral plant phenotyping instrument</p>
+          <p data-k="k120" class="p-tagline">Field-portable multispectral plant phenotyping instrument &middot; restored in summer 2024</p>
           <p data-k="k121" class="p-lead">
             LeafSpec-Multi is a phenotyping device that captures leaf detail at 0.04 mm/pixel across
-            six visible and infrared bands. In summer 2024 I restored it to working condition in 8 weeks from its SolidWorks assembly, and moved every component inside the enclosure.
+            six visible and infrared bands.
           </p>
           <ul class="tags" data-lk="tags-multispectral">
             <li data-k="k122">Raspberry Pi</li><li data-k="k123">3D Printing</li><li data-k="k124">MOSFET Switching</li><li data-k="k125">Reverse Engineering</li><li data-k="k126">SolidWorks</li>
@@ -2032,19 +2068,18 @@ addEventListener("hashchange",load);load();})();
         </figure>
       </div>
 
-      <div class="details">
+      <section class="tale" aria-labelledby="multispectral-story">
+        <h3 id="multispectral-story">Only a CAD file to go on</h3>
         <div>
-          <h3 data-k="k128" class="mono">Problem</h3>
-          <ul data-lk="details-multispectral-problem">
-            <li data-k="k129">The original kept the Raspberry Pi in an external housing, with wiring running outside the body.</li>
-            <li data-k="k130">Its only record was a SolidWorks assembly, so every subsystem had to be traced before anything could change.</li>
-          </ul>
+          <p>When I got the lab’s multispectral imager, it didn’t work, and the only record of it was a SolidWorks assembly. I had 8 weeks. I traced every subsystem and wrote down what it did before I changed anything.</p>
+          <p>Then I 3D-printed more than 20 parts, soldered a 120-LED board by hand and moved the electronics from the control box on its cable into the body. It came out 30% smaller, and it worked. Later I took more than 400 field scans with the imager.</p>
         </div>
+      </section>
+
+      <div class="details">
         <div>
           <h3 data-k="k131" class="mono">What I built</h3>
           <ul data-lk="details-multispectral-built">
-            <li data-k="k132"><strong>Reverse-engineered and documented every subsystem</strong>, 3D-printed all 20+ parts, then rebuilt the enclosure so all the electronics sit inside it.</li>
-            <li data-k="k133">A <strong>120-LED board</strong>, soldered by hand, across 6 visible and infrared bands.</li>
             <li data-k="k134">MOSFET switching with 12&nbsp;V to 5&nbsp;V power conversion.</li>
             <li data-k="k135">Raspberry Pi for camera control and capture sequencing.</li>
             <li>GPS-tagged capture, added through the app.</li>
@@ -2054,8 +2089,7 @@ addEventListener("hashchange",load);load();})();
           <h3 data-k="k136" class="mono">Result</h3>
           <ul data-lk="details-multispectral-result">
             <li data-k="k137">A high signal-to-noise ratio with ambient light fully blocked, resolving the <strong>secondary leaf veins</strong>.</li>
-            <li data-k="k222"><strong>30% less volume</strong>, with the tethered control box gone.</li>
-            <li data-k="k138">After that summer, as an undergraduate research assistant, I collected <strong>400+ field scans</strong>. They gave a co-researcher's ML model the data to reach <strong>90% classification accuracy</strong> in a peer-reviewed <a class="lnk-glow" href="https://doi.org/10.1016/j.compag.2025.111018" target="_blank" rel="noopener">publication</a> I co-authored.</li>
+            <li data-k="k138">The field scans gave a co-researcher's ML model the data to reach <strong>90% classification accuracy</strong> in a peer-reviewed <a class="lnk-glow" href="https://doi.org/10.1016/j.compag.2025.111018" target="_blank" rel="noopener">publication</a> I co-authored.</li>
             <li data-k="k223">I also redesigned the imager with a <strong>dual 6-band light board</strong>: 100% more scan area and throughput.</li>
           </ul>
         </div>
@@ -2089,12 +2123,10 @@ addEventListener("hashchange",load);load();})();
         <ul class="ab-notes" id="abNotesA" data-lk="abNotesA" hidden>
           <li data-k="k144">Raspberry Pi in an <strong>external housing</strong>, hung off the body</li>
           <li data-k="k145">Wiring <strong>ran outside the enclosure</strong>, between the head and the controller</li>
-          <li data-k="k146"><strong>Its only record was a SolidWorks assembly</strong>, so every subsystem had to be traced before anything could change</li>
         </ul>
         <ul class="ab-notes" id="abNotesB" data-lk="abNotesB">
           <li data-k="k147" class="good"><strong>Raspberry Pi mounted on the inner wall</strong>, inside the shell</li>
           <li data-k="k148" class="good"><strong>All electronics internal</strong>, MOSFET switching and the 12&nbsp;V to 5&nbsp;V buck converter included</li>
-          <li data-k="k149" class="good"><strong>Every subsystem reverse-engineered and documented</strong> before the rebuild</li>
         </ul>
       </div>
 
