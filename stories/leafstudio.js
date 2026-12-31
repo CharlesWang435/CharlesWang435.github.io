@@ -1,0 +1,20 @@
+// LeafStudio, a design in CAD. The movement follows its links (same as on the bench). Fault drawings are simplified; the battery chart holds measured values.
+import { story, ease, ramp } from './engine.js';
+const LINK = [-.037, .0115], L = Math.hypot(...LINK), A0 = Math.atan2(LINK[1], -LINK[0]), UP = ['hood', 'deck', 'phone', 'press', 'lever'], LOW = ['tray', 'lights', 'diffuser'];
+function setup({ T, add, paint, parts }) {
+  const s = new T.Shape(), n = 90; for (let i = 0; i <= n; i++) { const a = i / n * 2 * Math.PI, r = .040 * (.80 + .20 * Math.cos(5 * a)) * (1 - .10 * Math.cos(35 * a) ** 2); s[i ? 'lineTo' : 'moveTo'](Math.sin(a) * r, Math.cos(a) * r); } const lf = new T.Mesh(new T.ShapeGeometry(s).rotateX(-Math.PI / 2), paint('leaf')); lf.position.set(-.098, .0445, 0); add('leafx', lf);
+  return { apply(n) { const k = n.open || 0, th = .85 * k; parts.linkUA.o.rotation.z = parts.linkUB.o.rotation.z = -th; parts.linkLA.o.rotation.z = parts.linkLB.o.rotation.z = th; parts.springs.o.scale.y = 1 + (L * Math.sin(A0 + th) - LINK[1]) / .04; } };
+}
+const squeeze = (P, k) => { const th = .85 * k, dx = -LINK[0] - L * Math.cos(A0 + th), dy = L * Math.sin(A0 + th) - LINK[1]; for (const n of UP) P.move(n, dx, dy, 0); for (const n of LOW) P.move(n, dx, -dy, 0); P.move('leafx', dx, -dy, 0); P.move('springs', dx, 0, 0); P.move('paddle', .0165 * k, 0, 0); P.num('open', k); };
+const bell = t => t < .5 ? ease(t * 2) : ease(2 - t * 2);
+const steps = [
+  { cam: t => [-30 + 12 * t, 17, .86, -.03, .115, 0], dur: 7, pose(P, t) { squeeze(P, bell(Math.min(1, t * 1.2))); }, tags: [{ at: 'phone', text: 'Phone', dx: -20, dy: -70 }, { at: 'paddle', text: 'Squeeze here', dx: 90, dy: 80, hot: true }, { at: 'leafx', text: 'Leaf lies flat', dx: -140, dy: 60 }] },
+  { cam: [0, 6, .74, -.03, .115, 0], dur: 7, still: .5, pose(P, t) { squeeze(P, bell(t)); P.fade(['plateF', 'plateB', 'grip'], .22); P.glow(['linkUA', 'linkUB', 'linkLA', 'linkLB'], .8); }, tags: [{ at: 'hood', text: 'Goes up', dx: -90, dy: -70 }, { at: 'tray', text: 'Goes down', dx: -90, dy: 80 }, { at: 'linkUA', text: 'Equal links', dx: 70, dy: -110, hot: true }, { at: 'paddle', text: 'Trigger', dx: 90, dy: 60 }] },
+  { layer: 'lat', dur: 7, draw(l, t) { l.querySelector('.tw').setAttribute('transform', `rotate(${-9 * ramp(t, .1, .4)} 100 200)`); l.querySelector('#latB').style.opacity = .15 + .85 * ramp(t, .55, .75); } },
+  { layer: 'cra', dur: 6, draw(l, t) { for (const q of ['#ck', '#ck2']) l.querySelector(q).style.strokeDashoffset = 1 - ramp(t, .1, .45); l.querySelector('#fix').style.opacity = .15 + .85 * ramp(t, .55, .8); } },
+  { layer: 'rai', dur: 8, draw(l, t) { l.querySelector('.r0 .lid').setAttribute('transform', `rotate(${-14 * ramp(t, .02, .25)} 190 127)`); const j = ramp(t, .33, .5); l.querySelector('.r1 .lid').setAttribute('transform', `rotate(${-5 * j} 190 127)`); l.querySelector('.jam').style.opacity = j; [0, .3, .62].forEach((a, i) => l.querySelector('.r' + i).style.opacity = .15 + .85 * ramp(t, a - .01, a + .1)); } },
+  { layer: 'bat', dur: 7, draw(l, t) { l.querySelector('#curve').style.clipPath = `inset(-10px ${(1 - t) * 100}% -10px -10px)`; } },
+  { layer: 'chk', dur: 6, draw(l, t) { const k = ramp(t, .1, .7); l.querySelectorAll('.guard').forEach(g => g.setAttribute('transform', `translate(${-46 * k} 0)`)); l.querySelector('.spr').style.opacity = .25 + .75 * ramp(t, .1, .4); l.querySelector('#hit').style.opacity = ramp(t, .6, .75); } },
+  { cam: t => [-32 + 24 * t, 13, 1.32, -.03, .150, 0], dur: 8, tagsAt: .5, pose(P, t) { P.apart(ramp(t, 0, .7)); P.fade('leafx', 0); }, tags: [{ at: 'phone', text: 'Phone', dx: 60, dy: -50 }, { at: 'deck', text: 'Phone deck', dx: 130, dy: -20 }, { at: 'hood', text: 'Hood', dx: -130, dy: -10 }, { at: 'press', text: 'Clear press plate', dx: -140, dy: 0 }, { at: 'diffuser', text: 'Diffuser', dx: -130, dy: 10 }, { at: 'lights', text: 'LEDs', dx: -120, dy: 20 }, { at: 'grip', text: 'Grip', dx: 80, dy: 40, wide: true }] },
+];
+story({ steps, model: 'studio', setup });
